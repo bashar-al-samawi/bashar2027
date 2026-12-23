@@ -1,0 +1,185 @@
+:root {
+    --bg-main: #050B14;
+    --bg-card: #0A1428;
+    --bg-card-hover: #0E1B35;
+    --primary: #00F0FF;
+    --primary-dim: rgba(0, 240, 255, 0.1);
+    --text-main: #E2E8F0;
+    --text-muted: #94A3B8;
+    --border: #1E293B;
+    --grid-color: rgba(255, 255, 255, 0.03);
+}
+
+/* المظهر النهاري */
+body.light-mode {
+    --bg-main: #F8FAFC;
+    --bg-card: #FFFFFF;
+    --bg-card-hover: #F1F5F9;
+    --primary: #0EA5E9;
+    --primary-dim: rgba(14, 165, 233, 0.1);
+    --text-main: #0F172A;
+    --text-muted: #475569;
+    --border: #E2E8F0;
+    --grid-color: rgba(0, 0, 0, 0.04);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    background-image: 
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 40px 40px;
+    transition: background-color 0.3s, color 0.3s;
+    overflow-x: hidden; /* منع التمرير الأفقي نهائياً */
+}
+
+/* ================= شريط التنقل العلوي ================= */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(5, 11, 20, 0.9);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+body.light-mode .top-nav { background: rgba(248, 250, 252, 0.9); }
+
+.nav-brand { display: flex; align-items: center; gap: 10px; }
+.brand-icon { color: var(--primary); display: flex; align-items: center; justify-content: center; background: var(--primary-dim); padding: 6px; border-radius: 8px; border: 1px solid var(--primary-dim); }
+.brand-text { font-weight: 700; font-size: 16px; font-family: 'Tajawal', sans-serif; white-space: nowrap; }
+
+.lang-switch { display: flex; align-items: center; background: var(--bg-card); border: 1px solid var(--border); border-radius: 30px; padding: 4px; }
+.lang-switch a { text-decoration: none; color: var(--text-muted); padding: 5px 15px; border-radius: 20px; font-size: 14px; font-weight: 600; transition: all 0.3s; }
+.lang-switch a.active { background: var(--primary); color: var(--bg-main); }
+.lang-switch a:hover:not(.active) { color: var(--text-main); }
+
+.nav-actions { display: flex; gap: 10px; align-items: center; }
+.btn-icon { background: transparent; border: 1px solid var(--border); color: var(--text-main); width: 40px; height: 40px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: all 0.3s; }
+.btn-icon:hover { border-color: var(--primary); color: var(--primary); box-shadow: 0 0 10px var(--primary-dim); }
+
+/* الحاوية الرئيسية */
+.container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; width: 100%; }
+
+/* عناوين الأقسام */
+.section-header { display: flex; align-items: center; gap: 15px; margin: 50px 0 25px; }
+.section-num { font-family: 'Fira Code', monospace; color: var(--primary); border: 1px solid var(--primary); padding: 2px 8px; border-radius: 4px; font-size: 14px; flex-shrink: 0; }
+.section-header h2 { font-family: 'Fira Code', monospace; font-size: 20px; letter-spacing: 1px; color: var(--text-main); }
+.line { flex-grow: 1; height: 1px; background: linear-gradient(90deg, var(--primary), transparent); }
+
+/* ================= البطاقة الشخصية ================= */
+.hero-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 40px; transition: background 0.3s, border-color 0.3s; width: 100%; overflow: hidden; }
+.hero-card:hover { border-color: var(--primary); box-shadow: 0 0 20px var(--primary-dim); }
+
+.hero-title-section { margin-bottom: 30px; border-bottom: 1px solid var(--border); padding-bottom: 30px; }
+.university-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--primary-dim); color: var(--text-main); border: 1px solid var(--primary-dim); padding: 8px 20px; border-radius: 30px; font-size: 14px; margin-bottom: 20px; font-weight: 600; }
+.university-badge .badge-icon { color: var(--primary); }
+
+.main-name { font-size: 40px; font-weight: 800; color: #FFF; margin-bottom: 10px; line-height: 1.2; }
+body.light-mode .main-name { color: var(--text-main); }
+
+.name-underline { width: 80px; height: 4px; background: var(--primary); border-radius: 2px; margin-bottom: 20px; box-shadow: 0 0 10px var(--primary); }
+.main-role { font-size: 22px; color: var(--primary); font-weight: 600; font-family: 'Tajawal', sans-serif; }
+
+.hero-details { display: flex; align-items: center; gap: 30px; margin-bottom: 30px; flex-wrap: wrap; }
+.avatar-box { position: relative; width: 160px; height: 160px; flex-shrink: 0; }
+.avatar-inner { width: 100%; height: 100%; background: var(--bg-main); border: 2px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 60px; font-weight: 800; color: var(--primary); font-family: 'Fira Code', monospace; object-fit: cover; }
+.avatar-corner { position: absolute; width: 20px; height: 20px; border: 2px solid var(--primary); }
+.avatar-corner.top-right { top: -5px; right: -5px; border-bottom: none; border-left: none; border-radius: 0 6px 0 0; }
+.avatar-corner.bottom-left { bottom: -5px; left: -5px; border-top: none; border-right: none; border-radius: 0 0 0 6px; }
+
+.hero-info { flex: 1; min-width: 0; }
+.bio { color: var(--text-muted); font-size: 16px; margin-bottom: 15px; line-height: 1.8; }
+.badges { display: flex; gap: 10px; flex-wrap: wrap; }
+.badge { background: var(--primary-dim); color: var(--primary); padding: 4px 12px; border-radius: 20px; font-size: 13px; border: 1px solid var(--primary-dim); }
+
+/* شبكة المهارات */
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; width: 100%; }
+.skill-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 25px; transition: all 0.3s; width: 100%; overflow: hidden; }
+.skill-card:hover { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-dim); background: var(--bg-card-hover); }
+.skill-icon { font-family: 'Fira Code', monospace; color: var(--primary); font-size: 20px; font-weight: bold; background: var(--primary-dim); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 8px; margin-bottom: 15px; }
+.skill-card h3 { margin-bottom: 15px; font-size: 18px; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.tag { background: var(--bg-main); border: 1px solid var(--border); color: var(--text-muted); padding: 5px 12px; border-radius: 6px; font-size: 14px; font-family: 'Fira Code', monospace; transition: all 0.3s; }
+.skill-card:hover .tag { border-color: var(--border); color: var(--text-main); }
+.tag:hover { color: var(--primary) !important; border-color: var(--primary) !important; box-shadow: 0 0 8px var(--primary-dim); }
+
+/* اللغات وأشرطة التقدم */
+.lang-row { margin-bottom: 15px; width: 100%; }
+.lang-info { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 14px; }
+.lang-level { color: var(--primary); font-family: 'Fira Code', monospace; }
+.progress-track { width: 100%; height: 6px; background: var(--bg-main); border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--primary); box-shadow: 0 0 10px var(--primary); }
+
+/* التعليم والمشاريع */
+.education-list { display: flex; flex-direction: column; gap: 20px; width: 100%; }
+.edu-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 25px; transition: all 0.3s; width: 100%; }
+.edu-card:hover { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-dim); }
+.edu-top { display: flex; align-items: center; gap: 15px; margin-bottom: 10px; flex-wrap: wrap; }
+.edu-top h3 { font-size: 20px; color: var(--text-main); }
+.tech-badge { font-family: 'Fira Code', monospace; background: var(--primary-dim); color: var(--primary); border: 1px solid var(--primary-dim); }
+.school { color: var(--primary); font-size: 16px; margin-bottom: 10px; font-weight: 600; }
+.desc { color: var(--text-muted); font-size: 15px; }
+.btn-link { display: inline-block; margin-top: 15px; color: var(--primary); text-decoration: none; font-weight: bold; }
+.btn-link:hover { text-decoration: underline; }
+
+/* أزرار التواصل (تم إصلاحها) */
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; width: 100%; }
+.contact-item { display: flex; align-items: center; gap: 10px; background: var(--bg-main); border: 1px solid var(--border); padding: 12px 15px; border-radius: 8px; color: var(--text-main); text-decoration: none; font-family: 'Fira Code', monospace; font-size: 14px; transition: all 0.3s; overflow: hidden; min-width: 0; word-break: break-all; }
+.contact-item:hover { border-color: var(--primary); transform: translateY(-2px); }
+.contact-item .icon { color: var(--primary); flex-shrink: 0; }
+.btn { background: transparent; border: 1px solid var(--border); color: var(--text-main); padding: 8px 16px; border-radius: 8px; font-family: 'Tajawal', sans-serif; font-weight: 700; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 5px; flex-shrink: 0; }
+.btn:hover { border-color: var(--primary); color: var(--primary); box-shadow: 0 0 10px var(--primary-dim); }
+
+/* الفوتر */
+footer { margin-top: 60px; padding: 30px 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted); font-family: 'Fira Code', monospace; font-size: 14px; position: relative; }
+.btn-top { position: absolute; left: 0; bottom: 30px; background: var(--primary-dim); color: var(--primary); border: 1px solid var(--primary); border-radius: 8px; width: 40px; height: 40px; cursor: pointer; font-size: 18px; transition: all 0.3s; }
+.btn-top:hover { background: var(--primary); color: var(--bg-main); }
+
+/* ================= التجاوب مع الهواتف (إصلاحات قوية) ================= */
+@media (max-width: 768px) {
+    .top-nav { padding: 10px 15px; flex-wrap: wrap; gap: 10px; }
+    .brand-text { font-size: 13px; }
+    .lang-switch { order: 3; width: 100%; justify-content: center; margin-top: 5px; }
+    
+    .container { padding: 20px 10px; }
+    .hero-card { padding: 20px 15px; }
+    
+    .main-name { font-size: 26px; }
+    .main-role { font-size: 16px; }
+    
+    .hero-details { flex-direction: column; text-align: center; }
+    .avatar-box { margin: 0 auto; width: 130px; height: 130px; }
+    .name-underline { margin: 10px auto; }
+    
+    /* إصلاح أزرار التواصل في الهاتف */
+    .contact-grid { grid-template-columns: 1fr; }
+    .contact-grid > div { flex-direction: column; gap: 8px !important; width: 100%; }
+    .contact-item { justify-content: center; text-align: center; width: 100%; padding: 10px; font-size: 13px; }
+    .contact-grid > div .btn { width: 100%; padding: 10px; }
+    
+    .skills-grid { grid-template-columns: 1fr; }
+    .section-header h2 { font-size: 16px; }
+    .section-num { font-size: 12px; }
+}
+
+/* إعدادات الطباعة */
+@media print {
+    body { background: #fff !important; color: #000 !important; }
+    .top-nav, .btn-top, .btn { display: none !important; }
+    .container { padding: 0; max-width: 100%; }
+    .hero-card, .skill-card, .edu-card { border: 1px solid #ccc !important; box-shadow: none !important; background: #fff !important; page-break-inside: avoid; }
+    .section-header h2, .hero-info h1, .edu-top h3, .school, .main-name { color: #000 !important; }
+    .section-header .line, .name-underline { background: #000 !important; box-shadow: none !important; }
+    .tag { border: 1px solid #ccc !important; color: #000 !important; }
+    .bio, .desc { color: #333 !important; }
+}
